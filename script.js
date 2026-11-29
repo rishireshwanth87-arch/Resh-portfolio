@@ -1,0 +1,764 @@
+/**
+ * THE CREATIVE GRID — Portfolio Interactions
+ * Author: T. Reshwanth
+ * Pure Vanilla JavaScript (no external dependencies)
+ */
+
+(() => {
+  'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ------------------------------------------------------------------------
+     1. Project & Experiment Data
+        - Real Built Projects (Selected Work) listed first
+        - Experiments & Explorations clearly marked as concepts
+     ------------------------------------------------------------------------ */
+  const PROJECTS = {
+    fcis: {
+      index: '01 // CASE STUDY',
+      title: 'FINANCIAL CRIME DETECTION',
+      category: 'BUILT APPLICATION',
+      statusBanner: 'REAL PROJECT · FULL-STACK CASE MANAGEMENT',
+      intentLabel: 'CONTRIBUTION & ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — REACT + VITE WORKSPACE & 5-STEP INVESTIGATION FLOW',
+      summary:
+        'A financial crime investigation and case management application built with React 19, Vite, Flask REST API, and SQLite to organize scam intake, evidence artifacts, AI-assisted analysis, and final reporting.',
+      intent:
+        'Implemented the multi-view React interface (Dashboard, Cases, Case Details, Investigation, Reports), connected case intake and multi-format evidence uploads to Flask REST endpoints, and integrated PBKDF2-HMAC-SHA256 admin authentication backed by SQLite.',
+      pillars: [
+        '5-step investigative workflow from scam intake to final dossier export',
+        'Executive dashboard tracking received, active, and completed investigations',
+        'AI-assisted inquiry chatbox grounded strictly in uploaded case telemetry and files',
+        'Evidence support for PDF, images, CSV/XLSX, and network telemetry text logs',
+        'Structured report generation with print and PDF export support'
+      ],
+      tags: ['React 19', 'Vite', 'Flask REST API', 'SQLite / SQLAlchemy', 'PBKDF2-SHA256', 'Gemini AI API'],
+      githubUrl: 'https://github.com/chetanchejarla13/Financial-Crime'
+    },
+    identityx: {
+      index: '02 // CASE STUDY',
+      title: 'IDENTITYX',
+      category: 'LIVE DEPLOYMENT',
+      statusBanner: 'DEPLOYED PLATFORM · DIGITAL IDENTITY & AUTHENTICATION',
+      intentLabel: 'SECURITY ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — IDENTITYX MFA, RBAC MATRIX & AUDIT STREAM',
+      summary:
+        'A live digital identity, multi-factor authentication, and zero-trust role-based access control platform engineered with React, Vite, Flask REST API, and SQLite ORM.',
+      intent:
+        'Combines cryptographic credential protection and backend-enforced access control—evaluating Time-Based OTP codes via SHA-256 hashes without storing plaintext codes and protecting passwords with per-user salted scrypt hashing.',
+      pillars: [
+        'Multi-Factor Authentication (MFA) with Time-Based OTP verification',
+        'Cryptographic password hashing using scrypt with individual salts',
+        'Verified digital credentials and admin verification review workflow',
+        'Enforced backend RBAC matrix with granular permissions across roles',
+        'Active device session auditing, login history, and session revocation',
+        'Security audit logs and suspicious login detection radar'
+      ],
+      tags: ['React + Vite', 'Flask REST API', 'SQLite ORM', 'scrypt', 'SHA-256 MFA', 'Zero-Trust RBAC'],
+      liveUrl: 'https://identity-x-tau.vercel.app/'
+    },
+    afterimage: {
+      index: '01 // EXPERIMENT',
+      title: 'AFTERIMAGE',
+      category: 'CONCEPT',
+      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
+      intentLabel: 'DESIGN INTENT',
+      pillarsLabel: 'EXPLORATION FOCUS',
+      caption: 'CONCEPT SCHEMATIC — CHRONOLOGICAL LOCAL-FIRST TIMELINE',
+      summary:
+        'Local-first digital memory timeline concept exploring how personal memories and media can be organized on a calm chronological axis.',
+      intent:
+        'Investigates privacy-respecting personal archiving where photos, notes, and media stay user-owned rather than locked inside cloud feeds.',
+      pillars: [
+        'Local-first storage mindset with chronological media indexing',
+        'Scrubbable timeline pairing visual thumbnails with date markers',
+        'Editorial card hierarchy for context-rich memory entries'
+      ],
+      tags: ['Concept', 'Local-First UX', 'Timeline Grid']
+    },
+    replay: {
+      index: '02 // EXPERIMENT',
+      title: 'REPLAY',
+      category: 'CONCEPT',
+      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
+      intentLabel: 'DESIGN INTENT',
+      pillarsLabel: 'EXPLORATION FOCUS',
+      caption: 'CONCEPT SCHEMATIC — AUTHORIZED INTERACTION CAPTURE & PLAYBACK',
+      summary:
+        'Browser interaction recording and playback concept designed around websites the user owns or is authorized to test.',
+      intent:
+        'Explores how frontend developers and QA testers can inspect user flows, DOM transitions, and edge-case regressions on authorized web targets.',
+      pillars: [
+        'Scope boundaries centered on owned or authorized test websites',
+        'Event-stream timeline tracking clicks, inputs, and viewport states',
+        'Step-by-step playback scrubbing for reproducing UI bugs'
+      ],
+      tags: ['Concept', 'Interaction QA', 'Event Timeline']
+    },
+    pixelshift: {
+      index: '03 // EXPERIMENT',
+      title: 'PIXELSHIFT',
+      category: 'CONCEPT',
+      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
+      intentLabel: 'DESIGN INTENT',
+      pillarsLabel: 'EXPLORATION FOCUS',
+      caption: 'CONCEPT SCHEMATIC — MODULAR UI CANVAS & INSPECTOR',
+      summary:
+        'Visual UI prototyping and component editor concept exploring direct-manipulation layout grids and token editing.',
+      intent:
+        'Studies a tight bridge between visual interface composition and structured CSS layout properties inside a single canvas.',
+      pillars: [
+        'Snap-to-grid artboard with bounding-box spacing handles',
+        'Property inspector for typography, borders, and surface states',
+        'Component-first layout structure'
+      ],
+      tags: ['Concept', 'UI Prototyping', 'Design Systems']
+    },
+    flowstate: {
+      index: '04 // EXPERIMENT',
+      title: 'FLOWSTATE',
+      category: 'CONCEPT',
+      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
+      intentLabel: 'DESIGN INTENT',
+      pillarsLabel: 'EXPLORATION FOCUS',
+      caption: 'CONCEPT SCHEMATIC — STRUCTURED WORKFLOW MATRIX',
+      summary:
+        'Productivity and workflow concept focused on deliberate daily progression without dashboard clutter.',
+      intent:
+        'Explores calm visual states and keyboard-friendly task triage that separate queued, active, and completed work.',
+      pillars: [
+        'Three-stage flow lanes for clear visual momentum',
+        'Minimal typographic priority cues',
+        'Low-clutter focus layout'
+      ],
+      tags: ['Concept', 'Workflow UX', 'Information Design']
+    },
+    datacanvas: {
+      index: '05 // EXPERIMENT',
+      title: 'DATACANVAS',
+      category: 'CONCEPT',
+      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
+      intentLabel: 'DESIGN INTENT',
+      pillarsLabel: 'EXPLORATION FOCUS',
+      caption: 'CONCEPT SCHEMATIC — GEOMETRIC DATA VISUALIZATION STUDIO',
+      summary:
+        'Interactive data visualization studio concept for turning structured data into clear, expressive visual charts.',
+      intent:
+        'Examines how bold geometry, high-contrast color encoding, and direct coordinate inspection improve readability.',
+      pillars: [
+        'Composable bar, trend, and node chart layers',
+        'High-contrast categorical color mapping',
+        'Interactive point inspection'
+      ],
+      tags: ['Concept', 'Data Visualization', 'Interactive SVG']
+    },
+    motionlab: {
+      index: '06 // EXPERIMENT',
+      title: 'MOTIONLAB',
+      category: 'CONCEPT',
+      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
+      intentLabel: 'DESIGN INTENT',
+      pillarsLabel: 'EXPLORATION FOCUS',
+      caption: 'CONCEPT SCHEMATIC — BEZIER EASING & KEYFRAME PLAYGROUND',
+      summary:
+        'Motion design playground concept for studying easing curves, keyframe timing, and tactile micro-interactions.',
+      intent:
+        'Serves as a visual sandbox for experimenting with motion choreography while respecting reduced-motion accessibility.',
+      pillars: [
+        'Visual Bezier curve controls paired with live previews',
+        'Keyframe timeline for testing timing offsets',
+        'Built-in reduced-motion awareness'
+      ],
+      tags: ['Concept', 'Motion Design', 'Creative Coding']
+    }
+  };
+
+  const PROJECT_ORDER = Object.keys(PROJECTS);
+
+  /* ------------------------------------------------------------------------
+     2. Sticky Navigation: Scroll Spy & Animated Active Indicator
+     ------------------------------------------------------------------------ */
+  const siteHeader = document.getElementById('site-header');
+  const navTrack = document.getElementById('nav-track');
+  const navIndicator = document.getElementById('nav-indicator');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav-link'));
+  const sections = Array.from(document.querySelectorAll('main > section[id]'));
+
+  let activeSectionId = 'home';
+
+  function positionNavIndicator(targetLink) {
+    if (!navTrack || !navIndicator || !targetLink) return;
+    if (window.getComputedStyle(navTrack).display === 'none') return;
+
+    const trackRect = navTrack.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    if (linkRect.width === 0) return;
+
+    const offsetLeft = linkRect.left - trackRect.left - 4;
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.transform = `translateX(${offsetLeft}px)`;
+  }
+
+  function setActiveSection(sectionId) {
+    if (!sectionId) return;
+    activeSectionId = sectionId;
+
+    let activeDesktopLink = null;
+    navLinks.forEach((link) => {
+      const isMatch = link.dataset.section === sectionId;
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) activeDesktopLink = link;
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.dataset.section === sectionId);
+    });
+
+    if (activeDesktopLink) {
+      positionNavIndicator(activeDesktopLink);
+    }
+  }
+
+  function updateActiveSectionFromScroll() {
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+
+    const scrollMarker = window.scrollY + window.innerHeight * 0.32;
+    let currentId = sections[0]?.id || 'home';
+
+    for (const section of sections) {
+      if (section.offsetTop <= scrollMarker) {
+        currentId = section.id;
+      }
+    }
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+      currentId = sections[sections.length - 1]?.id || currentId;
+    }
+
+    if (currentId !== activeSectionId) {
+      setActiveSection(currentId);
+    }
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => positionNavIndicator(link));
+    link.addEventListener('focus', () => positionNavIndicator(link));
+  });
+
+  if (navTrack) {
+    navTrack.addEventListener('mouseleave', () => {
+      const currentLink = navLinks.find((l) => l.dataset.section === activeSectionId);
+      if (currentLink) positionNavIndicator(currentLink);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveSectionFromScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    const currentLink = navLinks.find((l) => l.dataset.section === activeSectionId);
+    if (currentLink) positionNavIndicator(currentLink);
+  });
+
+  /* ------------------------------------------------------------------------
+     3. Responsive Mobile Menu
+     ------------------------------------------------------------------------ */
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  function setMobileMenuOpen(isOpen) {
+    if (!menuToggle || !mobileDrawer) return;
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileDrawer.hidden = !isOpen;
+    document.body.classList.toggle('menu-open', isOpen);
+  }
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const currentlyOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMobileMenuOpen(!currentlyOpen);
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        setMobileMenuOpen(false);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && !mobileDrawer.hidden) {
+        setMobileMenuOpen(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Interactive Hero Specimen Board
+     ------------------------------------------------------------------------ */
+  const specimenBoard = document.getElementById('specimen-board');
+  const specimenCoords = document.getElementById('specimen-coords');
+  const matrixCells = Array.from(document.querySelectorAll('.matrix-cell'));
+  const matrixCount = document.getElementById('matrix-count');
+
+  if (specimenBoard && specimenCoords) {
+    specimenBoard.addEventListener('pointermove', (event) => {
+      const rect = specimenBoard.getBoundingClientRect();
+      const x = Math.max(0, Math.round(event.clientX - rect.left));
+      const y = Math.max(0, Math.round(event.clientY - rect.top));
+      specimenCoords.textContent = `X: ${String(x).padStart(3, '0')} · Y: ${String(y).padStart(3, '0')}`;
+    });
+  }
+
+  function updateMatrixCount() {
+    if (!matrixCount) return;
+    const activeCount = matrixCells.filter((cell) => cell.classList.contains('is-on')).length;
+    matrixCount.textContent = `ACTIVE: ${activeCount}/${matrixCells.length}`;
+  }
+
+  matrixCells.forEach((cell) => {
+    cell.setAttribute('aria-pressed', cell.classList.contains('is-on') ? 'true' : 'false');
+    cell.addEventListener('click', () => {
+      const nextState = !cell.classList.contains('is-on');
+      cell.classList.toggle('is-on', nextState);
+      cell.setAttribute('aria-pressed', String(nextState));
+      updateMatrixCount();
+    });
+  });
+
+  updateMatrixCount();
+
+  /* ------------------------------------------------------------------------
+     5. Subtle Scroll-Triggered Reveals (with Staggered Grid Cascades)
+     ------------------------------------------------------------------------ */
+  const revealItems = Array.from(document.querySelectorAll('.reveal'));
+  const staggerContainers = [
+    '.projects-grid',
+    '.expertise-editorial-grid',
+    '.about-pillars-grid',
+    '.featured-projects-stack'
+  ];
+
+  staggerContainers.forEach((selector) => {
+    const container = document.querySelector(selector);
+    if (!container) return;
+    const children = Array.from(container.querySelectorAll(':scope > .reveal'));
+    children.forEach((el, idx) => {
+      el.style.transitionDelay = `${Math.min(idx * 70, 280)}ms`;
+    });
+  });
+
+  function revealAllImmediately() {
+    revealItems.forEach((el) => {
+      el.style.transitionDelay = '0ms';
+      el.classList.add('is-visible');
+    });
+  }
+
+  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+    revealAllImmediately();
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            target.classList.add('is-visible');
+            target.addEventListener(
+              'transitionend',
+              () => {
+                target.style.transitionDelay = '0ms';
+              },
+              { once: true }
+            );
+            observer.unobserve(target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: '0px 0px -32px 0px'
+      }
+    );
+
+    revealItems.forEach((el) => revealObserver.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Unified Case Study & Experiment Detail Modal
+     ------------------------------------------------------------------------ */
+  const modalBackdrop = document.getElementById('project-modal');
+  const modalDialog = document.getElementById('modal-dialog');
+  const modalCloseBtn = document.getElementById('modal-close');
+  const modalIndex = document.getElementById('modal-index');
+  const modalCategory = document.getElementById('modal-category');
+  const modalStatusBanner = document.getElementById('modal-status-banner');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalIntentLabel = document.getElementById('modal-intent-label');
+  const modalIntent = document.getElementById('modal-intent');
+  const modalPillarsLabel = document.getElementById('modal-pillars-label');
+  const modalPillars = document.getElementById('modal-pillars');
+  const modalTags = document.getElementById('modal-tags');
+  const modalLinksRow = document.getElementById('modal-links-row');
+  const modalVisualPane = document.getElementById('modal-visual-pane');
+  const modalPrevBtn = document.getElementById('modal-prev');
+  const modalNextBtn = document.getElementById('modal-next');
+
+  const featuredCards = Array.from(document.querySelectorAll('.featured-project-card'));
+  const experimentCards = Array.from(document.querySelectorAll('.project-card'));
+  const openProjectTriggers = Array.from(document.querySelectorAll('[data-open-project]'));
+
+  let currentProjectKey = null;
+  let lastFocusedElement = null;
+
+  function isSafeExternalUrl(rawUrl) {
+    try {
+      const parsed = new URL(rawUrl);
+      return parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
+  function createActionLink(label, url, primary) {
+    if (!isSafeExternalUrl(url)) return null;
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = label;
+    const arrowSpan = document.createElement('span');
+    arrowSpan.className = 'btn-arrow';
+    arrowSpan.setAttribute('aria-hidden', 'true');
+    arrowSpan.textContent = '↗';
+
+    a.append(labelSpan, document.createTextNode(' '), arrowSpan);
+    return a;
+  }
+
+  function populateModal(projectKey) {
+    const project = PROJECTS[projectKey];
+    const sourceCard = document.querySelector(`[data-project="${projectKey}"]`);
+    if (!project || !sourceCard) return;
+
+    currentProjectKey = projectKey;
+    modalIndex.textContent = project.index;
+    modalCategory.textContent = project.category;
+    modalStatusBanner.textContent = project.statusBanner;
+    modalTitle.textContent = project.title;
+    modalSummary.textContent = project.summary;
+    modalIntentLabel.textContent = project.intentLabel;
+    modalIntent.textContent = project.intent;
+    modalPillarsLabel.textContent = project.pillarsLabel;
+
+    modalPillars.replaceChildren();
+    project.pillars.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      modalPillars.appendChild(li);
+    });
+
+    modalTags.replaceChildren();
+    project.tags.forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'modal-tag';
+      span.textContent = tag;
+      modalTags.appendChild(span);
+    });
+
+    modalLinksRow.replaceChildren();
+    if (project.liveUrl) {
+      const liveLink = createActionLink('Live Demo', project.liveUrl, true);
+      if (liveLink) modalLinksRow.appendChild(liveLink);
+    }
+    if (project.githubUrl) {
+      const repoLink = createActionLink('GitHub Repository', project.githubUrl, !project.liveUrl);
+      if (repoLink) modalLinksRow.appendChild(repoLink);
+    }
+
+    modalVisualPane.replaceChildren();
+    const svgPreview = sourceCard.querySelector('.featured-svg, .preview-svg');
+    if (svgPreview) {
+      const clonedSvg = svgPreview.cloneNode(true);
+      clonedSvg.removeAttribute('class');
+      modalVisualPane.appendChild(clonedSvg);
+    }
+
+    const caption = document.createElement('div');
+    caption.className = 'modal-visual-caption';
+    caption.textContent = project.caption;
+    modalVisualPane.appendChild(caption);
+  }
+
+  function openProjectModal(projectKey, triggerEl) {
+    if (!modalBackdrop || !PROJECTS[projectKey]) return;
+    lastFocusedElement = triggerEl || document.activeElement;
+    populateModal(projectKey);
+    modalBackdrop.hidden = false;
+    document.body.classList.add('modal-open');
+    modalCloseBtn?.focus();
+  }
+
+  function closeProjectModal() {
+    if (!modalBackdrop || modalBackdrop.hidden) return;
+    modalBackdrop.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
+    currentProjectKey = null;
+  }
+
+  function cycleProjectModal(direction) {
+    if (!currentProjectKey) return;
+    const currentIndex = PROJECT_ORDER.indexOf(currentProjectKey);
+    const nextIndex = (currentIndex + direction + PROJECT_ORDER.length) % PROJECT_ORDER.length;
+    populateModal(PROJECT_ORDER[nextIndex]);
+  }
+
+  openProjectTriggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openProjectModal(btn.dataset.openProject, btn);
+    });
+  });
+
+  experimentCards.forEach((card) => {
+    const projectKey = card.dataset.project;
+    const inspectBtn = card.querySelector('.inspect-btn');
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('.inspect-btn, a')) return;
+      openProjectModal(projectKey, inspectBtn || card);
+    });
+  });
+
+  featuredCards.forEach((card) => {
+    const projectKey = card.dataset.project;
+    const preview = card.querySelector('.featured-preview');
+    const caseStudyBtn = card.querySelector('[data-open-project]');
+    if (preview) {
+      preview.addEventListener('click', () => {
+        openProjectModal(projectKey, caseStudyBtn || preview);
+      });
+    }
+  });
+
+  if (modalCloseBtn) {
+    modalCloseBtn.addEventListener('click', closeProjectModal);
+  }
+
+  if (modalPrevBtn) {
+    modalPrevBtn.addEventListener('click', () => cycleProjectModal(-1));
+  }
+
+  if (modalNextBtn) {
+    modalNextBtn.addEventListener('click', () => cycleProjectModal(1));
+  }
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (event) => {
+      if (event.target === modalBackdrop) {
+        closeProjectModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (modalBackdrop && !modalBackdrop.hidden) {
+        closeProjectModal();
+      } else if (mobileDrawer && !mobileDrawer.hidden) {
+        setMobileMenuOpen(false);
+        menuToggle?.focus();
+      }
+      return;
+    }
+
+    if (event.key === 'Tab' && modalBackdrop && !modalBackdrop.hidden && modalDialog) {
+      const focusable = Array.from(
+        modalDialog.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     7. Contact Copy Helper
+     ------------------------------------------------------------------------ */
+  const copyButtons = Array.from(document.querySelectorAll('.copy-btn'));
+  const toastEl = document.getElementById('toast');
+  let toastTimeout = null;
+
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    window.clearTimeout(toastTimeout);
+    toastTimeout = window.setTimeout(() => {
+      toastEl.hidden = true;
+    }, 2400);
+  }
+
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const textToCopy = btn.dataset.copy;
+      if (!textToCopy) return;
+
+      const originalLabel = btn.dataset.originalLabel || btn.textContent.trim();
+      btn.dataset.originalLabel = originalLabel;
+
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        showToast(`Copied "${textToCopy}"`);
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('is-copied');
+        window.setTimeout(() => {
+          btn.textContent = originalLabel;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      } catch {
+        showToast(`Email: ${textToCopy}`);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     8. Scroll Progress Bar & Floating Back-to-Top Button
+     ------------------------------------------------------------------------ */
+  const scrollProgressBar = document.getElementById('scroll-progress-bar');
+  const floatingTopBtn = document.getElementById('floating-top-btn');
+  let scrollRafPending = false;
+
+  function updateScrollChrome() {
+    scrollRafPending = false;
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+
+    if (scrollProgressBar) {
+      scrollProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (floatingTopBtn) {
+      const shouldShow = window.scrollY > 420;
+      if (shouldShow) {
+        floatingTopBtn.hidden = false;
+        requestAnimationFrame(() => floatingTopBtn.classList.add('is-visible'));
+      } else {
+        floatingTopBtn.classList.remove('is-visible');
+        floatingTopBtn.hidden = true;
+      }
+    }
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollRafPending) {
+        scrollRafPending = true;
+        requestAnimationFrame(updateScrollChrome);
+      }
+    },
+    { passive: true }
+  );
+
+  if (floatingTopBtn) {
+    floatingTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Custom Neo-Brutalist Cursor (Desktop Fine Pointer Only)
+     ------------------------------------------------------------------------ */
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (hasFinePointer && !prefersReducedMotion.matches) {
+    const cursorEl = document.createElement('div');
+    cursorEl.className = 'custom-cursor';
+    cursorEl.setAttribute('aria-hidden', 'true');
+    const cursorBox = document.createElement('span');
+    cursorBox.className = 'custom-cursor-box';
+    const cursorDot = document.createElement('span');
+    cursorDot.className = 'custom-cursor-dot';
+    cursorEl.append(cursorBox, cursorDot);
+    document.body.appendChild(cursorEl);
+    document.body.classList.add('has-custom-cursor');
+    const interactiveSelector = 'a, button, .matrix-cell, .project-card, .featured-project-card';
+
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const x = `${event.clientX}px`;
+        const y = `${event.clientY}px`;
+        cursorBox.style.left = x;
+        cursorBox.style.top = y;
+        cursorDot.style.left = x;
+        cursorDot.style.top = y;
+        cursorEl.classList.add('is-active');
+
+        const isInteractive = Boolean(event.target && event.target.closest(interactiveSelector));
+        cursorEl.classList.toggle('is-hovering', isInteractive);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerdown', () => cursorEl.classList.add('is-pressed'));
+    document.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'));
+    document.addEventListener('mouseleave', () => cursorEl.classList.remove('is-active'));
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Dynamic Footer Year
+     ------------------------------------------------------------------------ */
+  const footerYearEl = document.getElementById('footer-year');
+  if (footerYearEl) {
+    const currentYear = new Date().getFullYear();
+    if (currentYear >= 2026) {
+      footerYearEl.textContent = String(currentYear);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Initial Setup on Load
+     ------------------------------------------------------------------------ */
+  function syncActiveNavIndicator() {
+    const activeLink = navLinks.find((l) => l.dataset.section === activeSectionId) || navLinks[0];
+    if (activeLink) positionNavIndicator(activeLink);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    updateActiveSectionFromScroll();
+    updateScrollChrome();
+    requestAnimationFrame(syncActiveNavIndicator);
+  });
+
+  window.addEventListener('load', syncActiveNavIndicator);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncActiveNavIndicator);
+  }
+})();
