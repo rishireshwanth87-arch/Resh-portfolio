@@ -60,6 +60,29 @@
       tags: ['React + Vite', 'Flask REST API', 'SQLite ORM', 'scrypt', 'SHA-256 MFA', 'Zero-Trust RBAC'],
       liveUrl: 'https://identity-x-tau.vercel.app/'
     },
+    pixelshift: {
+      index: '03 // CASE STUDY',
+      title: 'PIXELSHIFT',
+      category: 'LIVE DEPLOYMENT',
+      statusBanner: 'FULL-STACK PLATFORM · VISUAL WEBSITE BUILDER & CODE GENERATOR',
+      intentLabel: 'ARCHITECTURE & CODEGEN',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — PIXELSHIFT 3-PANEL EDITOR, LAYERS & INSPECTOR',
+      summary:
+        'A full-stack visual website prototyping and frontend code-generation platform built with React 19, TypeScript, Vite, Zustand, Zod, and an Express API.',
+      intent:
+        'Uses a single immutable, Zod-validated document tree as the source of truth—powering drag-and-drop canvas editing, inline text updates, 40-step undo/redo history, and XSS-safe HTML/CSS and React TSX code generation.',
+      pillars: [
+        'Three-panel editor with drag-and-drop, inline editing, and hover-synced Layers',
+        '9 validated components including Section, Container, Flex Stack, Card, and Button',
+        'Desktop, Tablet, and Mobile viewport switcher with responsive style overrides',
+        'Clean HTML5/CSS3 and React + TypeScript (.tsx) export with JSON serialization',
+        'Express backend with scrypt auth, HttpOnly cookies, rate limiting, and CSP headers'
+      ],
+      tags: ['React 19 + Vite', 'TypeScript', 'Zustand', 'Zod', 'Express API', 'Codegen'],
+      liveUrl: 'https://pixelshift-resh.vercel.app/',
+      githubUrl: 'https://github.com/rishireshwanth87-arch/PIXELSHIFT'
+    },
     afterimage: {
       index: '01 // EXPERIMENT',
       title: 'AFTERIMAGE',
@@ -98,27 +121,8 @@
       ],
       tags: ['Concept', 'Interaction QA', 'Event Timeline']
     },
-    pixelshift: {
-      index: '03 // EXPERIMENT',
-      title: 'PIXELSHIFT',
-      category: 'CONCEPT',
-      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
-      intentLabel: 'DESIGN INTENT',
-      pillarsLabel: 'EXPLORATION FOCUS',
-      caption: 'CONCEPT SCHEMATIC — MODULAR UI CANVAS & INSPECTOR',
-      summary:
-        'Visual UI prototyping and component editor concept exploring direct-manipulation layout grids and token editing.',
-      intent:
-        'Studies a tight bridge between visual interface composition and structured CSS layout properties inside a single canvas.',
-      pillars: [
-        'Snap-to-grid artboard with bounding-box spacing handles',
-        'Property inspector for typography, borders, and surface states',
-        'Component-first layout structure'
-      ],
-      tags: ['Concept', 'UI Prototyping', 'Design Systems']
-    },
     flowstate: {
-      index: '04 // EXPERIMENT',
+      index: '03 // EXPERIMENT',
       title: 'FLOWSTATE',
       category: 'CONCEPT',
       statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
@@ -137,7 +141,7 @@
       tags: ['Concept', 'Workflow UX', 'Information Design']
     },
     datacanvas: {
-      index: '05 // EXPERIMENT',
+      index: '04 // EXPERIMENT',
       title: 'DATACANVAS',
       category: 'CONCEPT',
       statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
@@ -156,7 +160,7 @@
       tags: ['Concept', 'Data Visualization', 'Interactive SVG']
     },
     motionlab: {
-      index: '06 // EXPERIMENT',
+      index: '05 // EXPERIMENT',
       title: 'MOTIONLAB',
       category: 'CONCEPT',
       statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
