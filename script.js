@@ -80,7 +80,7 @@
         'Express backend with scrypt auth, HttpOnly cookies, rate limiting, and CSP headers'
       ],
       tags: ['React 19 + Vite', 'TypeScript', 'Zustand', 'Zod', 'Express API', 'Codegen'],
-      liveUrl: 'https://pixelshift-resh.vercel.app/',
+      liveUrl: 'https://pixelshift-studio.vercel.app/',
       githubUrl: 'https://github.com/rishireshwanth87-arch/PIXELSHIFT'
     },
     afterimage: {
