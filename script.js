@@ -15,72 +15,113 @@
         - Experiments & Explorations clearly marked as concepts
      ------------------------------------------------------------------------ */
   const PROJECTS = {
-    fcis: {
-      index: '01 // CASE STUDY',
-      title: 'FINANCIAL CRIME DETECTION',
-      category: 'BUILT APPLICATION',
-      statusBanner: 'REAL PROJECT · FULL-STACK CASE MANAGEMENT',
-      intentLabel: 'CONTRIBUTION & ARCHITECTURE',
-      pillarsLabel: 'IMPLEMENTED FEATURES',
-      caption: 'INTERFACE SCHEMATIC — REACT + VITE WORKSPACE & 5-STEP INVESTIGATION FLOW',
-      summary:
-        'A financial crime investigation and case management application built with React 19, Vite, Flask REST API, and SQLite to organize scam intake, evidence artifacts, AI-assisted analysis, and final reporting.',
-      intent:
-        'Implemented the multi-view React interface (Dashboard, Cases, Case Details, Investigation, Reports), connected case intake and multi-format evidence uploads to Flask REST endpoints, and integrated PBKDF2-HMAC-SHA256 admin authentication backed by SQLite.',
-      pillars: [
-        '5-step investigative workflow from scam intake to final dossier export',
-        'Executive dashboard tracking received, active, and completed investigations',
-        'AI-assisted inquiry chatbox grounded strictly in uploaded case telemetry and files',
-        'Evidence support for PDF, images, CSV/XLSX, and network telemetry text logs',
-        'Structured report generation with print and PDF export support'
-      ],
-      tags: ['React 19', 'Vite', 'Flask REST API', 'SQLite / SQLAlchemy', 'PBKDF2-SHA256', 'Gemini AI API'],
-      githubUrl: 'https://github.com/chetanchejarla13/Financial-Crime'
-    },
     identityx: {
-      index: '02 // CASE STUDY',
-      title: 'IDENTITYX',
+      index: '01 // CASE STUDY',
+      title: 'IDENTITYX — IDENTITY & ACCESS MANAGEMENT PLATFORM',
       category: 'LIVE DEPLOYMENT',
-      statusBanner: 'DEPLOYED PLATFORM · DIGITAL IDENTITY & AUTHENTICATION',
+      statusBanner: 'CYBERSECURITY / FULL-STACK DEVELOPMENT · LIVE DEPLOYMENT',
       intentLabel: 'SECURITY ARCHITECTURE',
       pillarsLabel: 'IMPLEMENTED FEATURES',
       caption: 'INTERFACE SCHEMATIC — IDENTITYX MFA, RBAC MATRIX & AUDIT STREAM',
       summary:
-        'A live digital identity, multi-factor authentication, and zero-trust role-based access control platform engineered with React, Vite, Flask REST API, and SQLite ORM.',
+        'An identity and access management platform focused on secure authentication, credential management, and controlled access to digital resources—built with React, Vite, Flask REST API, and SQLite ORM.',
       intent:
         'Combines cryptographic credential protection and backend-enforced access control—evaluating Time-Based OTP codes via SHA-256 hashes without storing plaintext codes and protecting passwords with per-user salted scrypt hashing.',
       pillars: [
         'Multi-Factor Authentication (MFA) with Time-Based OTP verification',
-        'Cryptographic password hashing using scrypt with individual salts',
-        'Verified digital credentials and admin verification review workflow',
-        'Enforced backend RBAC matrix with granular permissions across roles',
-        'Active device session auditing, login history, and session revocation',
-        'Security audit logs and suspicious login detection radar'
+        'Role-Based Access Control (RBAC) policy and permission matrix',
+        'Credential management with per-user salted scrypt password hashing',
+        'Identity and access management with verified digital credentials',
+        'Security-focused user experience with session revocation and audit logs'
       ],
-      tags: ['React + Vite', 'Flask REST API', 'SQLite ORM', 'scrypt', 'SHA-256 MFA', 'Zero-Trust RBAC'],
+      tags: ['React + Vite', 'Flask REST API', 'SQLite ORM', 'scrypt + SHA-256', 'RBAC'],
       liveUrl: 'https://identity-x-tau.vercel.app/'
     },
-    pixelshift: {
+    fcis: {
+      index: '02 // CASE STUDY',
+      title: 'FINANCIAL CRIME DETECTION SYSTEM',
+      category: 'BUILT APPLICATION',
+      statusBanner: 'FINTECH / CYBERSECURITY · FULL-STACK CASE MANAGEMENT',
+      intentLabel: 'CONTRIBUTION & ARCHITECTURE',
+      pillarsLabel: 'KEY FEATURES',
+      caption: 'INTERFACE SCHEMATIC — REACT + VITE WORKSPACE & 5-STEP INVESTIGATION FLOW',
+      summary:
+        'A web-based financial crime analysis application designed to support the identification and analysis of potentially suspicious financial activities.',
+      intent:
+        'Implemented the multi-view React interface (Dashboard, Cases, Case Details, Investigation, Reports), connected case intake and multi-format evidence uploads to Python Flask REST endpoints, and integrated PBKDF2-HMAC-SHA256 authentication backed by SQLite.',
+      pillars: [
+        'Executive dashboard tracking received, active, and completed cases',
+        'Case intake and filtering across fraud types (BEC, phishing, wire, crypto)',
+        'AI-assisted investigation workspace grounded strictly in uploaded evidence',
+        'Evidence support for PDF, images, CSV/XLSX, and network telemetry logs',
+        'Structured report dossier generation with print and PDF export'
+      ],
+      tags: ['React', 'Vite', 'Python Flask', 'SQLite', 'Gemini AI API'],
+      githubUrl: 'https://github.com/chetanchejarla13/Financial-Crime'
+    },
+    prism: {
       index: '03 // CASE STUDY',
-      title: 'PIXELSHIFT',
-      category: 'LIVE DEPLOYMENT',
-      statusBanner: 'FULL-STACK PLATFORM · VISUAL WEBSITE BUILDER & CODE GENERATOR',
+      title: 'PRISM — PERSONAL RESPONSE & INTELLIGENT SCREEN-TIME MANAGER',
+      category: 'BUILT APPLICATION',
+      statusBanner: 'AI / AUTOMATION / PRODUCTIVITY · WHATSAPP PRODUCTIVITY PLATFORM',
+      intentLabel: 'SYSTEM ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — PRISM WHATSAPP SYNC, AI SUMMARY & FOLLOW-UP TRACKER',
+      summary:
+        'An AI-powered WhatsApp productivity platform designed to manage conversations, automate replies, track follow-ups, and transform messages into actionable insights.',
+      intent:
+        'Connects live WhatsApp messaging via Baileys to a Node.js and Express backend paired with Gemini API inference and a React + Vite workspace for summarization, rewriting, translation, and follow-up tracking.',
+      pillars: [
+        'WhatsApp integration using Baileys',
+        'AI-powered chat summarization and intelligent reply suggestions',
+        'Professional and concise message rewriting',
+        'Message translation across conversations',
+        'Productivity tracking and follow-up management'
+      ],
+      tags: ['Node.js', 'Express', 'React', 'Vite', 'Gemini API', 'Baileys'],
+      githubUrl: 'https://github.com/rishireshwanth87-arch/Prism-bot'
+    },
+    novaos: {
+      index: '04 // CASE STUDY',
+      title: 'NOVA-OS — BROWSER-BASED WEB OPERATING SYSTEM',
+      category: 'BUILT APPLICATION',
+      statusBanner: 'FRONTEND ENGINEERING / WEB APPLICATIONS · DESKTOP ENVIRONMENT',
+      intentLabel: 'WINDOW & STATE ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — NOVA-OS WINDOW MANAGER, TERMINAL & INDEXEDDB FILES',
+      summary:
+        'A browser-based operating system experience combining desktop-style window management, productivity applications, persistent storage, and integrated AI assistance.',
+      intent:
+        'Built with React 19, Zustand, Tailwind CSS, and IndexedDB to coordinate draggable/resizable application windows, persistent file storage, light/dark themes, and an integrated Google Gemini SDK assistant.',
+      pillars: [
+        'Draggable and resizable application windows with desktop dock and system bar',
+        'Gemini AI assistant, interactive terminal, and built-in browser',
+        'File explorer with IndexedDB persistence, calculator, and utilities',
+        'Dynamic wallpapers, light and dark themes, and customizable system settings'
+      ],
+      tags: ['React 19', 'JavaScript', 'Vite', 'Tailwind CSS', 'Zustand', 'Google Gemini SDK', 'IndexedDB'],
+      githubUrl: 'https://github.com/rishireshwanth87-arch/NOVA-OS'
+    },
+    pixelshift: {
+      index: '05 // CASE STUDY',
+      title: 'PIXELSHIFT — VISUAL WEBSITE EDITOR & CODE GENERATOR',
+      category: 'DEVELOPMENT CASE STUDY',
+      statusBanner: 'DEVELOPER TOOLS / FULL-STACK DEVELOPMENT · DEPLOYMENT CURRENTLY OFFLINE',
       intentLabel: 'ARCHITECTURE & CODEGEN',
       pillarsLabel: 'IMPLEMENTED FEATURES',
       caption: 'INTERFACE SCHEMATIC — PIXELSHIFT 3-PANEL EDITOR, LAYERS & INSPECTOR',
       summary:
-        'A full-stack visual website prototyping and frontend code-generation platform built with React 19, TypeScript, Vite, Zustand, Zod, and an Express API.',
+        'A developer-focused visual website editor that enables users to construct responsive interfaces visually and generate production-oriented frontend code.',
       intent:
-        'Uses a single immutable, Zod-validated document tree as the source of truth—powering drag-and-drop canvas editing, inline text updates, 40-step undo/redo history, and XSS-safe HTML/CSS and React TSX code generation.',
+        'Uses a Zod-validated document tree with Zustand state management—powering drag-and-drop editing, component hierarchy management, undo/redo, HTML/CSS and React/TypeScript code generation, JSON export, and Node.js/Express persistence.',
       pillars: [
-        'Three-panel editor with drag-and-drop, inline editing, and hover-synced Layers',
-        '9 validated components including Section, Container, Flex Stack, Card, and Button',
-        'Desktop, Tablet, and Mobile viewport switcher with responsive style overrides',
-        'Clean HTML5/CSS3 and React + TypeScript (.tsx) export with JSON serialization',
-        'Express backend with scrypt auth, HttpOnly cookies, rate limiting, and CSP headers'
+        'Visual drag-and-drop editor with component hierarchy and outline management',
+        'Responsive desktop, tablet, and mobile editing with property inspector',
+        'Undo and redo history management',
+        'HTML/CSS and React/TypeScript code generation with JSON document export',
+        'Local project persistence'
       ],
-      tags: ['React 19 + Vite', 'TypeScript', 'Zustand', 'Zod', 'Express API', 'Codegen'],
-      liveUrl: 'https://pixelshift-studio.vercel.app/',
+      tags: ['React 19', 'TypeScript', 'Vite', 'Zustand', 'Zod', 'Node.js', 'Express'],
       githubUrl: 'https://github.com/rishireshwanth87-arch/PIXELSHIFT'
     },
     afterimage: {
