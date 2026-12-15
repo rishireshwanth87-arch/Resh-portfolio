@@ -149,26 +149,29 @@
       githubUrl: 'https://github.com/rishireshwanth87-arch/MOTIONLAB'
     },
     afterimage: {
-      index: '01 // EXPERIMENT',
-      title: 'AFTERIMAGE',
-      category: 'CONCEPT',
-      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
-      intentLabel: 'DESIGN INTENT',
-      pillarsLabel: 'EXPLORATION FOCUS',
-      caption: 'CONCEPT SCHEMATIC — CHRONOLOGICAL LOCAL-FIRST TIMELINE',
+      index: '07 // CASE STUDY',
+      title: 'AFTERIMAGE — LOCAL-FIRST DIGITAL MEMORY TIMELINE',
+      category: 'LIVE DEPLOYMENT',
+      statusBanner: 'LOCAL-FIRST SOFTWARE / ARCHIVAL UI · LIVE DEPLOYMENT',
+      intentLabel: 'LOCAL-FIRST ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — INDEXEDDB MEMORY ARCHIVE & CHRONOLOGICAL SCRUBBER',
       summary:
-        'Local-first digital memory timeline concept exploring how personal memories and media can be organized on a calm chronological axis.',
+        'A local-first digital memory timeline built with React 19, TypeScript, Vite, and IndexedDB for storing photos, reflections, and chronological milestones with zero cloud lock-in.',
       intent:
-        'Investigates privacy-respecting personal archiving where photos, notes, and media stay user-owned rather than locked inside cloud feeds.',
+        'Stores compressed photos and rich memory entries directly in browser IndexedDB, paired with a scrubbable chronological axis, editorial reader modal, and full JSON archive export/import.',
       pillars: [
-        'Local-first storage mindset with chronological media indexing',
-        'Scrubbable timeline pairing visual thumbnails with date markers',
-        'Editorial card hierarchy for context-rich memory entries'
+        '100% local-first IndexedDB persistence with client-side Canvas image compression',
+        'Interactive chronological timeline scrubber with clickable date markers',
+        'Editorial memory cards, full-bleed reader modal, favorites, and tag search',
+        'Full data sovereignty with JSON archive export and import'
       ],
-      tags: ['Concept', 'Local-First UX', 'Timeline Grid']
+      tags: ['React 19', 'TypeScript', 'Vite', 'IndexedDB', 'Canvas API'],
+      liveUrl: 'https://afterimage-archive-eta.vercel.app/',
+      githubUrl: 'https://github.com/rishireshwanth87-arch/AFTERIMAGE'
     },
     replay: {
-      index: '02 // EXPERIMENT',
+      index: '01 // EXPERIMENT',
       title: 'REPLAY',
       category: 'CONCEPT',
       statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
@@ -187,7 +190,7 @@
       tags: ['Concept', 'Interaction QA', 'Event Timeline']
     },
     flowstate: {
-      index: '03 // EXPERIMENT',
+      index: '02 // EXPERIMENT',
       title: 'FLOWSTATE',
       category: 'CONCEPT',
       statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
@@ -206,7 +209,7 @@
       tags: ['Concept', 'Workflow UX', 'Information Design']
     },
     datacanvas: {
-      index: '04 // EXPERIMENT',
+      index: '03 // EXPERIMENT',
       title: 'DATACANVAS',
       category: 'CONCEPT',
       statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
