@@ -124,6 +124,29 @@
       tags: ['React 19', 'TypeScript', 'Vite', 'Zustand', 'Zod', 'Node.js', 'Express'],
       githubUrl: 'https://github.com/rishireshwanth87-arch/PIXELSHIFT'
     },
+    motionlab: {
+      index: '06 // CASE STUDY',
+      title: 'MOTIONLAB — BEZIER EASING, SPRING & KEYFRAME PLAYGROUND',
+      category: 'LIVE DEPLOYMENT',
+      statusBanner: 'CREATIVE CODING / MOTION DESIGN TOOLING · LIVE DEPLOYMENT',
+      intentLabel: 'MOTION ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — BEZIER CURVE, PREVIEW STAGE & STAGGER TIMELINE',
+      summary:
+        'An interactive motion design playground built with React 19, TypeScript, and Vite for sculpting cubic-bezier curves, simulating spring physics, and testing choreographed keyframe timing.',
+      intent:
+        'Combines real-time SVG curve manipulation, damped harmonic oscillator math, linear comparison previews, and a reduced-motion simulator to generate accessible CSS, WAAPI, and Tailwind motion code.',
+      pillars: [
+        'Interactive SVG cubic-bezier editor with draggable handles and overshoot presets',
+        'Spring physics mode with stiffness, damping, and mass controls',
+        'Live preview stage with linear ghost comparison, speed controls, and timeline scrubber',
+        '3-layer stagger timeline with per-track delay and duration offsets',
+        'Built-in reduced-motion simulator and copy-ready CSS, WAAPI, and Tailwind exports'
+      ],
+      tags: ['React 19', 'TypeScript', 'Vite', 'SVG Motion Math', 'WAAPI / CSS'],
+      liveUrl: 'https://motionlab-studio-snowy.vercel.app/',
+      githubUrl: 'https://github.com/rishireshwanth87-arch/MOTIONLAB'
+    },
     afterimage: {
       index: '01 // EXPERIMENT',
       title: 'AFTERIMAGE',
@@ -199,25 +222,6 @@
         'Interactive point inspection'
       ],
       tags: ['Concept', 'Data Visualization', 'Interactive SVG']
-    },
-    motionlab: {
-      index: '05 // EXPERIMENT',
-      title: 'MOTIONLAB',
-      category: 'CONCEPT',
-      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
-      intentLabel: 'DESIGN INTENT',
-      pillarsLabel: 'EXPLORATION FOCUS',
-      caption: 'CONCEPT SCHEMATIC — BEZIER EASING & KEYFRAME PLAYGROUND',
-      summary:
-        'Motion design playground concept for studying easing curves, keyframe timing, and tactile micro-interactions.',
-      intent:
-        'Serves as a visual sandbox for experimenting with motion choreography while respecting reduced-motion accessibility.',
-      pillars: [
-        'Visual Bezier curve controls paired with live previews',
-        'Keyframe timeline for testing timing offsets',
-        'Built-in reduced-motion awareness'
-      ],
-      tags: ['Concept', 'Motion Design', 'Creative Coding']
     }
   };
 
