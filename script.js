@@ -105,8 +105,8 @@
     pixelshift: {
       index: '05 // CASE STUDY',
       title: 'PIXELSHIFT — VISUAL WEBSITE EDITOR & CODE GENERATOR',
-      category: 'DEVELOPMENT CASE STUDY',
-      statusBanner: 'DEVELOPER TOOLS / FULL-STACK DEVELOPMENT · DEPLOYMENT CURRENTLY OFFLINE',
+      category: 'LIVE DEPLOYMENT',
+      statusBanner: 'DEVELOPER TOOLS / FULL-STACK DEVELOPMENT · LIVE DEPLOYMENT',
       intentLabel: 'ARCHITECTURE & CODEGEN',
       pillarsLabel: 'IMPLEMENTED FEATURES',
       caption: 'INTERFACE SCHEMATIC — PIXELSHIFT 3-PANEL EDITOR, LAYERS & INSPECTOR',
@@ -122,6 +122,7 @@
         'Local project persistence'
       ],
       tags: ['React 19', 'TypeScript', 'Vite', 'Zustand', 'Zod', 'Node.js', 'Express'],
+      liveUrl: 'https://pixelshift-studio.vercel.app/',
       githubUrl: 'https://github.com/rishireshwanth87-arch/PIXELSHIFT'
     },
     motionlab: {
