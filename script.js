@@ -171,61 +171,67 @@
       githubUrl: 'https://github.com/rishireshwanth87-arch/AFTERIMAGE'
     },
     replay: {
-      index: '01 // EXPERIMENT',
+      index: '08 / CASE STUDY',
       title: 'REPLAY',
-      category: 'CONCEPT',
-      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
-      intentLabel: 'DESIGN INTENT',
-      pillarsLabel: 'EXPLORATION FOCUS',
-      caption: 'CONCEPT SCHEMATIC — AUTHORIZED INTERACTION CAPTURE & PLAYBACK',
+      category: 'QA ENGINEERING',
+      statusBanner: 'LIVE DEPLOYMENT · VERCEL',
+      intentLabel: 'PROBLEM & ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'REPLAY — AUTHORIZED INTERACTION CAPTURE & PLAYBACK STUDIO',
       summary:
-        'Browser interaction recording and playback concept designed around websites the user owns or is authorized to test.',
+        'Browser interaction recording and step-by-step playback studio scoped strictly to an authorized QA sandbox target.',
       intent:
-        'Explores how frontend developers and QA testers can inspect user flows, DOM transitions, and edge-case regressions on authorized web targets.',
+        'Helps frontend developers and QA engineers reproduce UI regressions, inspect pass/fail assertions, and export Playwright specs.',
       pillars: [
-        'Scope boundaries centered on owned or authorized test websites',
-        'Event-stream timeline tracking clicks, inputs, and viewport states',
-        'Step-by-step playback scrubbing for reproducing UI bugs'
+        'Live DOM event-stream capture inside an authorized QA sandbox',
+        'Interactive timeline scrubber with 0.5x–2x replay and ghost cursor',
+        'Regression bug toggle with assertion inspector & Playwright export'
       ],
-      tags: ['Concept', 'Interaction QA', 'Event Timeline']
+      tags: ['React 19', 'TypeScript', 'Vite', 'Playwright Export'],
+      liveUrl: 'https://replay-studio-six.vercel.app/',
+      repoUrl: 'https://github.com/rishireshwanth87-arch/REPLAY'
     },
     flowstate: {
-      index: '02 // EXPERIMENT',
+      index: '09 / CASE STUDY',
       title: 'FLOWSTATE',
-      category: 'CONCEPT',
-      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
-      intentLabel: 'DESIGN INTENT',
-      pillarsLabel: 'EXPLORATION FOCUS',
-      caption: 'CONCEPT SCHEMATIC — STRUCTURED WORKFLOW MATRIX',
+      category: 'PRODUCTIVITY UX',
+      statusBanner: 'LIVE DEPLOYMENT · VERCEL',
+      intentLabel: 'PROBLEM & ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'FLOWSTATE — DELIBERATE WORKFLOW MATRIX & DEEP FOCUS',
       summary:
-        'Productivity and workflow concept focused on deliberate daily progression without dashboard clutter.',
+        'Keyboard-first three-stage workflow matrix pairing calm typographic priority cues with an integrated focus timer.',
       intent:
-        'Explores calm visual states and keyboard-friendly task triage that separate queued, active, and completed work.',
+        'Eliminates dashboard clutter by separating Queued, Active Focus, and Completed work with localStorage persistence and Markdown logging.',
       pillars: [
-        'Three-stage flow lanes for clear visual momentum',
-        'Minimal typographic priority cues',
-        'Low-clutter focus layout'
+        'Three-stage flow lanes with priority & time-estimate badges',
+        'Integrated 15m/25m/45m deep-focus countdown timer',
+        'Keyboard shortcuts (N, /, Space) & Daily Markdown Log export'
       ],
-      tags: ['Concept', 'Workflow UX', 'Information Design']
+      tags: ['React 19', 'TypeScript', 'Vite', 'LocalStorage'],
+      liveUrl: 'https://flowstate-studio.vercel.app/',
+      repoUrl: 'https://github.com/rishireshwanth87-arch/FLOWSTATE'
     },
     datacanvas: {
-      index: '03 // EXPERIMENT',
+      index: '10 / CASE STUDY',
       title: 'DATACANVAS',
-      category: 'CONCEPT',
-      statusBanner: 'CONCEPT EXPLORATION · NOT A DEPLOYED PRODUCT',
-      intentLabel: 'DESIGN INTENT',
-      pillarsLabel: 'EXPLORATION FOCUS',
-      caption: 'CONCEPT SCHEMATIC — GEOMETRIC DATA VISUALIZATION STUDIO',
+      category: 'DATA VISUALIZATION',
+      statusBanner: 'LIVE DEPLOYMENT · VERCEL',
+      intentLabel: 'PROBLEM & ARCHITECTURE',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'DATACANVAS — INTERACTIVE GEOMETRIC CHART STUDIO',
       summary:
-        'Interactive data visualization studio concept for turning structured data into clear, expressive visual charts.',
+        'Composable interactive SVG chart studio supporting live inline table editing, CSV import, and clean SVG export.',
       intent:
-        'Examines how bold geometry, high-contrast color encoding, and direct coordinate inspection improve readability.',
+        'Combines bold geometric color encoding with direct coordinate crosshair inspection and instant data-to-chart reactivity.',
       pillars: [
-        'Composable bar, trend, and node chart layers',
-        'High-contrast categorical color mapping',
-        'Interactive point inspection'
+        'Bar + Trend, Grouped Bar, Multi-Line, and Node Plot SVG modes',
+        'Inline editable data table and live CSV parser',
+        'Hover coordinate crosshair & vector SVG file export'
       ],
-      tags: ['Concept', 'Data Visualization', 'Interactive SVG']
+      tags: ['React 19', 'TypeScript', 'Vite', 'Interactive SVG'],
+      liveUrl: 'https://datacanvas-studio-xi.vercel.app/',
+      repoUrl: 'https://github.com/rishireshwanth87-arch/DATACANVAS'
     }
   };
 
