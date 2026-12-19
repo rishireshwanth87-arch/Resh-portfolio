@@ -232,6 +232,28 @@
       tags: ['React 19', 'TypeScript', 'Vite', 'Interactive SVG'],
       liveUrl: 'https://datacanvas-studio-xi.vercel.app/',
       repoUrl: 'https://github.com/rishireshwanth87-arch/DATACANVAS'
+    },
+    neuroscan: {
+      index: '11 // CASE STUDY',
+      title: 'NEUROSCAN AI — CALIBRATED BRAIN MRI CLASSIFIER',
+      category: 'DEEP LEARNING / EXPLAINABLE AI',
+      statusBanner: 'EDUCATIONAL RESEARCH PROTOTYPE · VERCEL & PYTORCH',
+      intentLabel: 'ML PIPELINE & CALIBRATION',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — RESNET18 CALIBRATED MRI INFERENCE & GRAD-CAM BLEND',
+      summary:
+        'An educational brain tumor MRI classification workbench separating Glioma, Meningioma, Pituitary Tumor, and No Tumor slices using two-stage ResNet18 transfer learning, validation-fit Temperature Scaling, and interactive Grad-CAM spatial saliency visualization.',
+      intent:
+        'Audited all 6,000 BRISC 2025 images to build a leakage-clean canonical test set (n=886), calibrated confidence via Temperature Scaling (reducing 15-bin ECE from 0.0419 to 0.0062), and designed an in-memory Flask + PyTorch API paired with a React workbench and Docker deployment target (not clinically validated).',
+      pillars: [
+        'Leakage-audited BRISC 2025 v2 split removing 38 intra-train duplicates & 114 test leaks (4,962 train / 886 canonical test)',
+        'ResNet18 transfer learning reaching 98.87% test accuracy, 0.9893 Macro-F1, and 0.9998 OvR AUC vs 78.56% CNN baseline',
+        'Validation-fit Temperature Scaling (T = 0.5446) lowering test ECE to 0.0062 and NLL to 0.0271',
+        'Interactive Grad-CAM opacity blend slider, side-by-side comparison, PNG export, and in-memory BytesIO image handling'
+      ],
+      tags: ['PyTorch', 'ResNet18', 'Grad-CAM', 'Flask REST API', 'React + Vite', 'SQLite'],
+      liveUrl: 'https://neuroscan-ai-hazel.vercel.app/',
+      githubUrl: 'https://github.com/rishireshwanth87-arch/neuroscan-ai'
     }
   };
 
