@@ -43,7 +43,7 @@
       category: 'BUILT APPLICATION',
       statusBanner: 'FINTECH / CYBERSECURITY · FULL-STACK CASE MANAGEMENT',
       intentLabel: 'CONTRIBUTION & ARCHITECTURE',
-      pillarsLabel: 'KEY FEATURES',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
       caption: 'INTERFACE SCHEMATIC — REACT + VITE WORKSPACE & 5-STEP INVESTIGATION FLOW',
       summary:
         'A web-based financial crime analysis application designed to support the identification and analysis of potentially suspicious financial activities.',
@@ -438,7 +438,6 @@
      ------------------------------------------------------------------------ */
   const revealItems = Array.from(document.querySelectorAll('.reveal'));
   const staggerContainers = [
-    '.projects-grid',
     '.expertise-editorial-grid',
     '.about-pillars-grid',
     '.featured-projects-stack'
@@ -511,8 +510,29 @@
   const modalNextBtn = document.getElementById('modal-next');
 
   const featuredCards = Array.from(document.querySelectorAll('.featured-project-card'));
-  const experimentCards = Array.from(document.querySelectorAll('.project-card'));
   const openProjectTriggers = Array.from(document.querySelectorAll('[data-open-project]'));
+  const filterChips = Array.from(document.querySelectorAll('.filter-chip'));
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter || 'all';
+      filterChips.forEach((btn) => {
+        const isActive = btn === chip;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+
+      featuredCards.forEach((card) => {
+        const match =
+          filter === 'all' ||
+          (filter === 'live'
+            ? Boolean(card.querySelector('.badge-live'))
+            : card.dataset.category === filter);
+        card.hidden = !match;
+        if (match) card.classList.add('is-visible');
+      });
+    });
+  });
 
   let currentProjectKey = null;
   let lastFocusedElement = null;
@@ -586,7 +606,7 @@
     }
 
     modalVisualPane.replaceChildren();
-    const svgPreview = sourceCard.querySelector('.featured-svg, .preview-svg');
+    const svgPreview = sourceCard.querySelector('.featured-svg');
     if (svgPreview) {
       const clonedSvg = svgPreview.cloneNode(true);
       clonedSvg.removeAttribute('class');
@@ -628,15 +648,6 @@
   openProjectTriggers.forEach((btn) => {
     btn.addEventListener('click', () => {
       openProjectModal(btn.dataset.openProject, btn);
-    });
-  });
-
-  experimentCards.forEach((card) => {
-    const projectKey = card.dataset.project;
-    const inspectBtn = card.querySelector('.inspect-btn');
-    card.addEventListener('click', (event) => {
-      if (event.target.closest('.inspect-btn, a')) return;
-      openProjectModal(projectKey, inspectBtn || card);
     });
   });
 
@@ -808,7 +819,7 @@
     cursorEl.append(cursorBox, cursorDot);
     document.body.appendChild(cursorEl);
     document.body.classList.add('has-custom-cursor');
-    const interactiveSelector = 'a, button, .matrix-cell, .project-card, .featured-project-card';
+    const interactiveSelector = 'a, button, .matrix-cell, .featured-project-card';
 
     document.addEventListener(
       'pointermove',
