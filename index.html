@@ -180,6 +180,19 @@
                 "description": "Educational deep-learning MRI classification research prototype using two-stage ResNet18 transfer learning, validation-fit Temperature Scaling, and interactive Grad-CAM spatial saliency visualization.",
                 "author": { "@id": "https://reshdev.vercel.app/#person" }
               }
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Rocket Landing AI — PPO LunarLander-v3 Simulator",
+                "applicationCategory": "EducationalApplication",
+                "operatingSystem": "Web",
+                "url": "https://github.com/rishireshwanth87-arch/rocket-landing-ai",
+                "description": "2D reinforcement-learning rocket landing testbed trained with 3-seed PPO on Gymnasium LunarLander-v3, featuring Box2D replay, Manual Pilot mode, and live in-browser neural network autopilot takeover.",
+                "author": { "@id": "https://reshdev.vercel.app/#person" }
+              }
             }
           ]
         }
@@ -1545,6 +1558,113 @@
                   <span class="btn-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a href="https://github.com/rishireshwanth87-arch/neuroscan-ai" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-secondary">
+                  <span>GitHub</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- FEATURED 12: ROCKET LANDING AI -->
+          <article class="featured-project-card theme-orange reveal" data-project="rocketlanding">
+            <div class="featured-visual-col">
+              <div class="featured-top-bar">
+                <span class="featured-num">12 / CASE STUDY</span>
+                <span class="status-badge badge-dev">GITHUB REPOSITORY</span>
+              </div>
+
+              <div class="featured-preview" aria-hidden="true">
+                <!-- Interface schematic reflecting Rocket Landing AI PPO × LunarLander-v3 Simulator -->
+                <svg viewBox="0 0 560 340" fill="none" class="featured-svg">
+                  <rect width="560" height="340" fill="#070B14" />
+                  <!-- Top Header Bar -->
+                  <rect x="20" y="20" width="520" height="42" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+                  <text x="36" y="46" fill="#FAF7F0" font-family="Syne, sans-serif" font-size="14" font-weight="800">ROCKET LANDING AI</text>
+                  <rect x="336" y="30" width="188" height="22" fill="#059669" stroke="#34D399" stroke-width="1.5" />
+                  <text x="352" y="45" fill="#FAF7F0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">PPO · LUNARLANDER-V3</text>
+
+                  <!-- Left: Lunar Descent Canvas -->
+                  <rect x="20" y="76" width="234" height="244" fill="#050A14" stroke="#334155" stroke-width="2" />
+                  <text x="34" y="98" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MANUAL ↔ LIVE PPO AUTOPILOT</text>
+                  <!-- Stars -->
+                  <circle cx="52" cy="126" r="1.5" fill="#E2E8F0" />
+                  <circle cx="195" cy="118" r="1.2" fill="#E2E8F0" />
+                  <circle cx="222" cy="150" r="1.6" fill="#94A3B8" />
+                  <circle cx="72" cy="176" r="1.1" fill="#CBD5E1" />
+                  <!-- Flight Trail -->
+                  <path d="M90 120 Q118 158 137 212" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4" fill="none" />
+                  <!-- Rocket Lander -->
+                  <polygon points="124,200 150,200 144,174 130,174" fill="#38BDF8" stroke="#FAF7F0" stroke-width="1.5" />
+                  <rect x="131" y="182" width="12" height="5" fill="#34D399" />
+                  <path d="M124 196 L112 218 M150 196 L162 218" stroke="#94A3B8" stroke-width="2.5" />
+                  <!-- Thruster Plume -->
+                  <polygon points="131,200 143,200 137,226" fill="#F59E0B" />
+                  <polygon points="134,200 140,200 137,214" fill="#FEF08A" />
+                  <!-- Moon Terrain + Green Pad -->
+                  <path d="M20 282 L82 288 L108 278 L166 278 L194 289 L254 280 L254 320 L20 320 Z" fill="#1E293B" stroke="#475569" stroke-width="1.5" />
+                  <line x1="108" y1="278" x2="166" y2="278" stroke="#34D399" stroke-width="4" />
+                  <line x1="108" y1="278" x2="108" y2="256" stroke="#E2E8F0" stroke-width="1.5" />
+                  <polygon points="108,256 118,261 108,266" fill="#FACC15" />
+                  <line x1="166" y1="278" x2="166" y2="256" stroke="#E2E8F0" stroke-width="1.5" />
+                  <polygon points="166,256 176,261 166,266" fill="#FACC15" />
+
+                  <!-- Right: Evaluation KPIs & Learning Curve -->
+                  <rect x="268" y="76" width="272" height="244" fill="#0F172A" stroke="#334155" stroke-width="2" />
+                  <text x="284" y="98" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">100 HELD-OUT SEEDS (1000–1099)</text>
+
+                  <rect x="284" y="112" width="114" height="52" fill="#111C2D" stroke="#34D399" stroke-width="1.5" />
+                  <text x="294" y="130" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">BEST SEED MEAN</text>
+                  <text x="294" y="153" fill="#FAF7F0" font-family="Syne, sans-serif" font-size="18" font-weight="800">255.5</text>
+
+                  <rect x="410" y="112" width="114" height="52" fill="#111C2D" stroke="#38BDF8" stroke-width="1.5" />
+                  <text x="420" y="130" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">SOLVED (≥ 200)</text>
+                  <text x="420" y="153" fill="#E6FF2B" font-family="Syne, sans-serif" font-size="18" font-weight="800">97.7%</text>
+
+                  <!-- Multi-seed curve box -->
+                  <rect x="284" y="180" width="240" height="96" fill="#070B14" stroke="#334155" stroke-width="1.5" />
+                  <line x1="284" y1="204" x2="524" y2="204" stroke="#34D399" stroke-dasharray="4 4" stroke-width="1" />
+                  <path d="M292 262 L322 254 L352 246 L382 224 L412 212 L442 198 L472 194 L514 192" stroke="#38BDF8" stroke-width="2.5" fill="none" />
+                  <path d="M292 266 L322 260 L352 252 L382 232 L412 218 L442 206 L472 200 L514 198" stroke="#34D399" stroke-width="2" fill="none" />
+                  <text x="292" y="298" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="8.5">ON-PAD: 90.0% ± 8.8% · RANDOM: -200.8</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="featured-body-col">
+              <div class="featured-header-block">
+                <span class="featured-kicker">Reinforcement Learning / Interactive Control</span>
+                <h3 class="featured-title">Rocket Landing AI — PPO × LunarLander-v3 Simulator</h3>
+                <p class="featured-desc">
+                  2D reinforcement-learning testbed training autonomous rocket landing agents with multi-seed PPO on Gymnasium LunarLander-v3 (Box2D), paired with a zero-dependency HTML5 Canvas simulator supporting Box2D replay, Manual Pilot mode, and live in-browser neural autopilot takeover.
+                </p>
+              </div>
+
+              <div class="featured-highlights-block">
+                <span class="mono-tag">IMPLEMENTED FEATURES</span>
+                <ul class="featured-list">
+                  <li>3-seed PPO training (350k steps/seed) reaching 245.73 ± 6.90 mean reward &amp; 97.7% solved vs. -200.81 random baseline</li>
+                  <li>Exported 8→64→64→4 Tanh MLP weights (100/100 PyTorch match) powering live mid-flight Manual ↔ PPO Autopilot takeover</li>
+                  <li>Synchronized Side-by-Side Box2D replay (Random vs. Early 50k vs. Best PPO) with live Reward/VY telemetry graphs</li>
+                  <li>Manual Pilot controls (keyboard + touch), thruster VFX particles, and mute-by-default Web Audio SFX in 3.7 MB total</li>
+                </ul>
+              </div>
+
+              <div class="featured-stack-row" aria-label="Technology stack">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">Stable-Baselines3</span>
+                <span class="stack-chip">PPO</span>
+                <span class="stack-chip">Gymnasium / Box2D</span>
+                <span class="stack-chip">PyTorch CPU</span>
+                <span class="stack-chip">HTML5 Canvas</span>
+              </div>
+
+              <div class="featured-actions">
+                <button type="button" class="btn btn-primary" data-open-project="rocketlanding">
+                  <span>View Case Study</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </button>
+                <a href="https://github.com/rishireshwanth87-arch/rocket-landing-ai" target="_blank" rel="noopener noreferrer"
                   class="btn btn-secondary">
                   <span>GitHub</span>
                   <span class="btn-arrow" aria-hidden="true">↗</span>

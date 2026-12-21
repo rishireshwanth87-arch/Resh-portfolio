@@ -254,6 +254,27 @@
       tags: ['PyTorch', 'ResNet18', 'Grad-CAM', 'Flask REST API', 'React + Vite', 'SQLite'],
       liveUrl: 'https://neuroscan-ai-hazel.vercel.app/',
       githubUrl: 'https://github.com/rishireshwanth87-arch/neuroscan-ai'
+    },
+    rocketlanding: {
+      index: '12 // CASE STUDY',
+      title: 'ROCKET LANDING AI — PPO × LUNARLANDER-V3 SIMULATOR',
+      category: 'REINFORCEMENT LEARNING / CONTROL',
+      statusBanner: '2D BOX2D RL TESTBED · GITHUB REPOSITORY',
+      intentLabel: 'RL PIPELINE & EVALUATION',
+      pillarsLabel: 'IMPLEMENTED FEATURES',
+      caption: 'INTERFACE SCHEMATIC — BOX2D REPLAY, MANUAL PILOT & LIVE PPO AUTOPILOT',
+      summary:
+        'A 2D reinforcement-learning rocket landing testbed trained with 3-seed PPO (Stable-Baselines3) on Gymnasium LunarLander-v3, paired with a zero-dependency HTML5 Canvas simulator featuring Box2D trajectory replay, Manual Pilot controls, and live in-browser neural autopilot takeover.',
+      intent:
+        'Trained three independent PPO seeds (350,000 steps each, unmodified original reward) and evaluated on 100 disjoint held-out seeds (1000–1099). Exported the trained 8→64→64→4 Tanh MLP weights to JSON (100/100 action agreement with PyTorch) so users can fly manually and toggle PPO Autopilot mid-flight in the browser.',
+      pillars: [
+        '3-seed PPO benchmark: 245.73 ± 6.90 mean reward, 97.7% solved (≥200), 90.0% on-pad landing vs. -200.81 random baseline',
+        'Best Seed 42 achieved 255.49 ± 31.9 reward, 99.0% solved rate, 93.0% on-pad landing, and 1.0% crash rate',
+        'Live in-browser PPO Autopilot (press P) with real-time 4-action softmax probability bars and Manual Pilot keyboard/touch controls',
+        'Synchronized Side-by-Side replay, stabilized Reward/VY telemetry graph, thruster VFX particles, and Web Audio SFX toggle'
+      ],
+      tags: ['Python', 'Stable-Baselines3', 'PPO', 'Gymnasium / Box2D', 'PyTorch CPU', 'HTML5 Canvas'],
+      githubUrl: 'https://github.com/rishireshwanth87-arch/rocket-landing-ai'
     }
   };
 
