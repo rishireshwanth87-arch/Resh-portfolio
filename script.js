@@ -189,7 +189,7 @@
       ],
       tags: ['React 19', 'TypeScript', 'Vite', 'Playwright Export'],
       liveUrl: 'https://replay-studio-six.vercel.app/',
-      repoUrl: 'https://github.com/rishireshwanth87-arch/REPLAY'
+      githubUrl: 'https://github.com/rishireshwanth87-arch/REPLAY'
     },
     flowstate: {
       index: '09 / CASE STUDY',
@@ -210,7 +210,7 @@
       ],
       tags: ['React 19', 'TypeScript', 'Vite', 'LocalStorage'],
       liveUrl: 'https://flowstate-studio.vercel.app/',
-      repoUrl: 'https://github.com/rishireshwanth87-arch/FLOWSTATE'
+      githubUrl: 'https://github.com/rishireshwanth87-arch/FLOWSTATE'
     },
     datacanvas: {
       index: '10 / CASE STUDY',
@@ -231,7 +231,7 @@
       ],
       tags: ['React 19', 'TypeScript', 'Vite', 'Interactive SVG'],
       liveUrl: 'https://datacanvas-studio-xi.vercel.app/',
-      repoUrl: 'https://github.com/rishireshwanth87-arch/DATACANVAS'
+      githubUrl: 'https://github.com/rishireshwanth87-arch/DATACANVAS'
     },
     neuroscan: {
       index: '11 // CASE STUDY',
